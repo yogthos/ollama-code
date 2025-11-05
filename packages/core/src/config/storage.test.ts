@@ -29,7 +29,7 @@ describe('Storage – additional helpers', () => {
   const projectRoot = '/tmp/project';
   const storage = new Storage(projectRoot);
 
-  it('getWorkspaceSettingsPath returns project/.qwen/settings.json', () => {
+  it('getWorkspaceSettingsPath returns project/.ollama-code/settings.json', () => {
     const expected = path.join(projectRoot, '.ollama-code', 'settings.json');
     expect(storage.getWorkspaceSettingsPath()).toBe(expected);
   });
@@ -39,13 +39,17 @@ describe('Storage – additional helpers', () => {
     expect(Storage.getUserCommandsDir()).toBe(expected);
   });
 
-  it('getProjectCommandsDir returns project/.qwen/commands', () => {
+  it('getProjectCommandsDir returns project/.ollama-code/commands', () => {
     const expected = path.join(projectRoot, '.ollama-code', 'commands');
     expect(storage.getProjectCommandsDir()).toBe(expected);
   });
 
   it('getMcpOAuthTokensPath returns ~/.ollama-code/mcp-oauth-tokens.json', () => {
-    const expected = path.join(os.homedir(), '.ollama-code', 'mcp-oauth-tokens.json');
+    const expected = path.join(
+      os.homedir(),
+      '.ollama-code',
+      'mcp-oauth-tokens.json',
+    );
     expect(Storage.getMcpOAuthTokensPath()).toBe(expected);
   });
 });

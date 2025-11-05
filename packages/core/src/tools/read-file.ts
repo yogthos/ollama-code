@@ -200,8 +200,8 @@ export class ReadFileTool extends BaseDeclarativeTool<
     }
 
     const fileService = this.config.getFileService();
-    if (fileService.shouldQwenIgnoreFile(params.absolute_path)) {
-      return `File path '${filePath}' is ignored by .qwenignore pattern(s).`;
+    if (fileService.shouldOllamaIgnoreFile(params.absolute_path)) {
+      return `File path '${filePath}' is ignored by .ollamaignore pattern(s).`;
     }
 
     return null;

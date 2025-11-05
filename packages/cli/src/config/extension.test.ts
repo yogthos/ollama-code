@@ -118,10 +118,10 @@ describe('extension tests', () => {
 
   beforeEach(() => {
     tempHomeDir = fs.mkdtempSync(
-      path.join(os.tmpdir(), 'qwen-code-test-home-'),
+      path.join(os.tmpdir(), 'ollama-code-test-home-'),
     );
     tempWorkspaceDir = fs.mkdtempSync(
-      path.join(tempHomeDir, 'qwen-code-test-workspace-'),
+      path.join(tempHomeDir, 'ollama-code-test-workspace-'),
     );
     userExtensionsDir = path.join(tempHomeDir, EXTENSIONS_DIRECTORY_NAME);
     fs.mkdirSync(userExtensionsDir, { recursive: true });
@@ -735,7 +735,7 @@ describe('extension tests', () => {
       );
     });
 
-    it('should throw an error and cleanup if qwen-extension.json is missing', async () => {
+    it('should throw an error and cleanup if ollama-extension.json is missing', async () => {
       const sourceExtDir = path.join(tempHomeDir, 'bad-extension');
       fs.mkdirSync(sourceExtDir, { recursive: true });
       const configPath = path.join(sourceExtDir, EXTENSIONS_CONFIG_FILENAME);
@@ -751,7 +751,7 @@ describe('extension tests', () => {
       expect(fs.existsSync(targetExtDir)).toBe(false);
     });
 
-    it('should throw an error for invalid JSON in qwen-extension.json', async () => {
+    it('should throw an error for invalid JSON in ollama-extension.json', async () => {
       const sourceExtDir = path.join(tempHomeDir, 'bad-json-ext');
       fs.mkdirSync(sourceExtDir, { recursive: true });
       const configPath = path.join(sourceExtDir, EXTENSIONS_CONFIG_FILENAME);
@@ -772,7 +772,7 @@ describe('extension tests', () => {
       );
     });
 
-    it('should throw an error for missing name in qwen-extension.json', async () => {
+    it('should throw an error for missing name in ollama-extension.json', async () => {
       const sourceExtDir = createExtension({
         extensionsDir: tempHomeDir,
         name: 'missing-name-ext',
@@ -794,7 +794,7 @@ describe('extension tests', () => {
 
     it('should install an extension from a git URL', async () => {
       const gitUrl = 'https://github.com/google/gemini-extensions.git';
-      const extensionName = 'qwen-extensions';
+      const extensionName = 'ollama-code-extensions';
       const targetExtDir = path.join(userExtensionsDir, extensionName);
       const metadataPath = path.join(targetExtDir, INSTALL_METADATA_FILENAME);
 
@@ -1244,7 +1244,11 @@ This extension will run the following MCP servers:
 
       expect(failed).toEqual([]);
 
-      const userExtensionsDir = path.join(tempHomeDir, OLLAMA_CODE_DIR, 'extensions');
+      const userExtensionsDir = path.join(
+        tempHomeDir,
+        OLLAMA_CODE_DIR,
+        'extensions',
+      );
       const userExt1Path = path.join(userExtensionsDir, 'ext1');
       const extensions = loadExtensions(
         new ExtensionEnablementManager(ExtensionStorage.getUserExtensionsDir()),

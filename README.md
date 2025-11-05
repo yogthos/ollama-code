@@ -2,7 +2,7 @@
 
 <div align="center">
 
-![Ollama Code Screenshot](./docs/assets/qwen-screenshot.png)
+![Ollama Code Screenshot](./docs/assets/ollama-code-screenshot.png)
 
 [![npm version](https://img.shields.io/npm/v/@yogthos/ollama-code.svg)](https://www.npmjs.com/package/@yogthos/ollama-code)
 [![License](https://img.shields.io/github/license/yogthos/ollama-code.svg)](./LICENSE)
@@ -14,7 +14,7 @@
 
 </div>
 
-Ollama Code is a powerful command-line AI workflow tool that uses your local Ollama server for private, offline AI assistance. It's adapted from [**Qwen Code**](https://github.com/QwenLM/qwen-code), which itself was adapted from [**Gemini CLI**](https://github.com/google-gemini/gemini-cli), but simplified to work exclusively with local Ollama installations.
+Ollama Code is a powerful command-line AI workflow tool that uses your local Ollama server for private, offline AI assistance. It's based on open-source CLI tools that have been adapted and simplified to work exclusively with local Ollama installations.
 
 ## 🔒 Privacy-First & Offline Capable
 
@@ -39,6 +39,7 @@ Ollama Code is a powerful command-line AI workflow tool that uses your local Oll
 First, install Ollama on your system:
 
 **macOS/Linux:**
+
 ```bash
 curl -fsSL https://ollama.com/install.sh | sh
 ```
@@ -52,10 +53,10 @@ Pull the default model (or any other model you prefer):
 
 ```bash
 # Default model (recommended)
-ollama pull qwen2.5-coder:7b
+ollama pull ollama-code2.5-coder:7b
 
 # Or a larger model for better results
-ollama pull qwen2.5-coder:32b
+ollama pull ollama-code2.5-coder:32b
 
 # Or other models like llama
 ollama pull llama3.2
@@ -68,6 +69,7 @@ ollama list
 ```
 
 If Ollama is not running, start it:
+
 ```bash
 ollama serve
 ```
@@ -86,7 +88,7 @@ curl -qL https://www.npmjs.com/install.sh | sh
 
 ```bash
 npm install -g @yogthos/ollama-code@latest
-qwen --version
+ollama-code --version
 ```
 
 ### Install from source
@@ -104,14 +106,14 @@ npm install -g .
 
 Configure Ollama Code using these environment variables:
 
-- **`OLLAMA_CODE_MODEL`**: Model to use (default: `qwen2.5-coder:7b`)
+- **`OLLAMA_CODE_MODEL`**: Model to use (default: `ollama-code2.5-coder:7b`)
 - **`OLLAMA_CODE_BASE_URL`**: Ollama server URL (default: `http://localhost:11434/v1`)
 
 Example:
 
 ```bash
 # Use a different model
-export OLLAMA_CODE_MODEL="qwen2.5-coder:32b"
+export OLLAMA_CODE_MODEL="ollama-code2.5-coder:32b"
 
 # Use a remote Ollama server
 export OLLAMA_CODE_BASE_URL="http://192.168.1.100:11434/v1"
@@ -124,7 +126,7 @@ You can also configure settings in `~/.ollama-code/settings.json`:
 ```json
 {
   "model": {
-    "name": "qwen2.5-coder:7b",
+    "name": "ollama-code2.5-coder:7b",
     "sessionTokenLimit": 32000
   },
   "security": {
@@ -139,7 +141,7 @@ You can also configure settings in `~/.ollama-code/settings.json`:
 
 ```bash
 # Start Ollama Code (make sure Ollama is running!)
-qwen
+ollama-code
 
 # Example commands
 > Explain this codebase structure
@@ -180,6 +182,7 @@ ollama pull llava
 ```
 
 Then configure it:
+
 ```bash
 export OLLAMA_CODE_MODEL="llava"
 ```
@@ -190,7 +193,7 @@ export OLLAMA_CODE_MODEL="llava"
 
 ```bash
 cd your-project/
-qwen
+ollama-code
 
 # Architecture analysis
 > Describe the main pieces of this system's architecture
@@ -261,16 +264,19 @@ qwen
 If you get connection errors:
 
 1. **Check if Ollama is running:**
+
    ```bash
    ollama list
    ```
 
 2. **Start Ollama if needed:**
+
    ```bash
    ollama serve
    ```
 
 3. **Verify the base URL:**
+
    ```bash
    echo $OLLAMA_CODE_BASE_URL
    # Should be http://localhost:11434/v1 or your custom URL
@@ -290,14 +296,14 @@ If the model is not found:
 ollama list
 
 # Pull the model
-ollama pull qwen2.5-coder:7b
+ollama pull ollama-code2.5-coder:7b
 ```
 
 ### Slow Performance
 
 For better performance:
 
-1. Use a smaller model: `qwen2.5-coder:7b` instead of `32b`
+1. Use a smaller model: `ollama-code2.5-coder:7b` instead of `32b`
 2. Ensure Ollama is using GPU acceleration (check Ollama logs)
 3. Reduce session token limit in settings
 4. Close other applications using GPU
@@ -313,8 +319,8 @@ cp ~/.ollama-code/settings.json ~/.ollama-code/settings.json.backup
 # Remove settings directory
 rm -rf ~/.ollama-code
 
-# Restart qwen - it will create new default settings
-qwen
+# Restart ollama-code - it will create new default settings
+ollama-code
 ```
 
 ## Advanced Configuration
@@ -352,7 +358,7 @@ Switch between models easily:
 
 ```bash
 # Use a specific model for one session
-qwen --model llama3.2
+ollama-code --model llama3.2
 
 # Or set it as default
 export OLLAMA_CODE_MODEL="llama3.2"
@@ -367,10 +373,11 @@ For development setup and testing, see the contributing guidelines.
 ## Acknowledgments
 
 This project is based on:
-- [Qwen Code](https://github.com/QwenLM/qwen-code) - The foundation for this tool
+
+- Open-source CLI tools adapted for local AI workflows
 - [Google Gemini CLI](https://github.com/google-gemini/gemini-cli) - Original codebase architecture
 
-We acknowledge and appreciate the excellent work of both teams.
+We acknowledge and appreciate the excellent work of the open-source community.
 
 ## License
 

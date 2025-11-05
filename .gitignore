@@ -49,7 +49,9 @@ packages/core/src/generated/
 .integration-tests/
 packages/vscode-ide-companion/*.vsix
 
-# Qwen Code Configs
+# Ollama-Code Configs
+.ollama-code/
+.ollama/
 .qwen/
 logs/
 # GHA credentials

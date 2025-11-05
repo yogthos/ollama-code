@@ -54,8 +54,8 @@ export function WorkspaceMigrationDialog(props: {
           <>
             <Text color={theme.text.primary}>
               The following extensions failed to migrate. Please try installing
-              them manually. To see other changes, Qwen Code must be restarted.
-              Press &apos;q&apos; to quit.
+              them manually. To see other changes, Ollama Code must be
+              restarted. Press &apos;q&apos; to quit.
             </Text>
             <Box flexDirection="column" marginTop={1} marginLeft={2}>
               {failedExtensions.map((failed) => (
@@ -65,7 +65,7 @@ export function WorkspaceMigrationDialog(props: {
           </>
         ) : (
           <Text color={theme.text.primary}>
-            Migration complete. To see changes, Qwen Code must be restarted.
+            Migration complete. To see changes, Ollama Code must be restarted.
             Press &apos;q&apos; to quit.
           </Text>
         )}

@@ -1,6 +1,5 @@
 /**
  * @license
- * Copyright 2025 Qwen
  * SPDX-License-Identifier: Apache-2.0
  */
 
@@ -17,7 +16,7 @@ import type { HistoryItemSummary } from '../types.js';
 export const summaryCommand: SlashCommand = {
   name: 'summary',
   description:
-    'Generate a project summary and save it to .qwen/PROJECT_SUMMARY.md',
+    'Generate a project summary and save it to .ollama-code/PROJECT_SUMMARY.md',
   kind: CommandKind.BUILT_IN,
   action: async (context): Promise<SlashCommandActionReturn> => {
     const { config } = context.services;
@@ -127,23 +126,23 @@ export const summaryCommand: SlashCommand = {
         },
       });
 
-      // Ensure .qwen directory exists
+      // Ensure .ollama-code directory exists
       const projectRoot = config.getProjectRoot();
-      const qwenDir = path.join(projectRoot, '.ollama-code');
+      const ollamaCodeDir = path.join(projectRoot, '.ollama-code');
       try {
-        await fsPromises.mkdir(qwenDir, { recursive: true });
+        await fsPromises.mkdir(ollamaCodeDir, { recursive: true });
       } catch (_err) {
         // Directory might already exist, ignore error
       }
 
       // Save the summary to PROJECT_SUMMARY.md
-      const summaryPath = path.join(qwenDir, 'PROJECT_SUMMARY.md');
+      const summaryPath = path.join(ollamaCodeDir, 'PROJECT_SUMMARY.md');
       const summaryContent = `${markdownSummary}
 
 ---
 
 ## Summary Metadata
-**Update time**: ${new Date().toISOString()} 
+**Update time**: ${new Date().toISOString()}
 `;
 
       await fsPromises.writeFile(summaryPath, summaryContent, 'utf8');
@@ -155,7 +154,7 @@ export const summaryCommand: SlashCommand = {
         summary: {
           isPending: false,
           stage: 'completed',
-          filePath: '.qwen/PROJECT_SUMMARY.md',
+          filePath: '.ollama-code/PROJECT_SUMMARY.md',
         },
       };
       ui.addItem(completedSummaryItem, Date.now());

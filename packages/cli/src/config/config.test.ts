@@ -11,7 +11,7 @@ import {
   ShellTool,
   EditTool,
   WriteFileTool,
-  DEFAULT_QWEN_MODEL,
+  DEFAULT_OLLAMA_MODEL,
   OutputFormat,
 } from '@yogthos/ollama-code-core';
 import { loadCliConfig, parseArguments, type CliArgs } from './config.js';
@@ -100,11 +100,11 @@ vi.mock('@yogthos/ollama-code-core', async () => {
     ),
     DEFAULT_MEMORY_FILE_FILTERING_OPTIONS: {
       respectGitIgnore: false,
-      respectQwenIgnore: true,
+      respectOllamaIgnore: true,
     },
     DEFAULT_FILE_FILTERING_OPTIONS: {
       respectGitIgnore: true,
-      respectQwenIgnore: true,
+      respectOllamaIgnore: true,
     },
   };
 });
@@ -1148,7 +1148,7 @@ describe('Hierarchical Memory Loading (config.ts) - Placeholder Suite', () => {
       'tree',
       {
         respectGitIgnore: false,
-        respectQwenIgnore: true,
+        respectOllamaIgnore: true,
       },
       undefined, // maxDirs
     );
@@ -1164,7 +1164,10 @@ describe('Hierarchical Memory Loading (config.ts) - Placeholder Suite', () => {
   // Example of a previously failing test structure:
   it.skip('should correctly use mocked homedir for global path', async () => {
     const MOCK_GEMINI_DIR_LOCAL = path.join('/mock/home/user', '.ollama-code');
-    const MOCK_GLOBAL_PATH_LOCAL = path.join(MOCK_GEMINI_DIR_LOCAL, 'OLLAMA.md');
+    const MOCK_GLOBAL_PATH_LOCAL = path.join(
+      MOCK_GEMINI_DIR_LOCAL,
+      'OLLAMA.md',
+    );
     mockFs({
       [MOCK_GLOBAL_PATH_LOCAL]: { type: 'file', content: 'GlobalContentOnly' },
     });
@@ -2088,7 +2091,7 @@ describe('loadCliConfig model selection', () => {
       argv,
     );
 
-    expect(config.getModel()).toBe(DEFAULT_QWEN_MODEL);
+    expect(config.getModel()).toBe(DEFAULT_OLLAMA_MODEL);
   });
 
   it('always prefers model from argvs', async () => {
@@ -3152,12 +3155,12 @@ describe('loadCliConfig fileFiltering', () => {
       value: false,
     },
     {
-      property: 'respectQwenIgnore',
+      property: 'respectOllamaIgnore',
       getter: (c) => c.getFileFilteringRespectQwenIgnore(),
       value: true,
     },
     {
-      property: 'respectQwenIgnore',
+      property: 'respectOllamaIgnore',
       getter: (c) => c.getFileFilteringRespectQwenIgnore(),
       value: false,
     },

@@ -41,7 +41,7 @@ const renderComponent = (
         // --- Functions used by ModelDialog ---
         getModel: vi.fn(() => MAINLINE_CODER),
         setModel: vi.fn(),
-        getAuthType: vi.fn(() => 'qwen-oauth'),
+        getAuthType: vi.fn(() => 'ollama'),
 
         // --- Functions used by ClearcutLogger ---
         getUsageStatisticsEnabled: vi.fn(() => true),
@@ -192,7 +192,7 @@ describe('<ModelDialog />', () => {
 
   it('updates initialIndex when config context changes', () => {
     const mockGetModel = vi.fn(() => MAINLINE_CODER);
-    const mockGetAuthType = vi.fn(() => 'qwen-oauth');
+    const mockGetAuthType = vi.fn(() => 'ollama');
     const { rerender } = render(
       <ConfigContext.Provider
         value={

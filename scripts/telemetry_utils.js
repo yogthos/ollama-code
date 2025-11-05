@@ -23,12 +23,12 @@ const projectHash = crypto
   .update(projectRoot)
   .digest('hex');
 
-// User-level .gemini directory in home
-const USER_GEMINI_DIR = path.join(os.homedir(), '.qwen');
-// Project-level .gemini directory in the workspace
-const WORKSPACE_GEMINI_DIR = path.join(projectRoot, '.qwen');
+// User-level .ollama-code directory in home
+const USER_GEMINI_DIR = path.join(os.homedir(), '.ollama-code');
+// Project-level .ollama-code directory in the workspace
+const WORKSPACE_GEMINI_DIR = path.join(projectRoot, '.ollama-code');
 
-// Telemetry artifacts are stored in a hashed directory under the user's ~/.qwen/tmp
+// Telemetry artifacts are stored in a hashed directory under the user's ~/.ollama-code/tmp
 export const OTEL_DIR = path.join(USER_GEMINI_DIR, 'tmp', projectHash, 'otel');
 export const BIN_DIR = path.join(OTEL_DIR, 'bin');
 
@@ -250,7 +250,9 @@ export async function ensureBinary(
   }
 
   const downloadUrl = asset.browser_download_url;
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ollama-code-telemetry-'));
+  const tmpDir = fs.mkdtempSync(
+    path.join(os.tmpdir(), 'ollama-code-telemetry-'),
+  );
   const archivePath = path.join(tmpDir, asset.name);
 
   try {

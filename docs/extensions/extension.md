@@ -14,7 +14,7 @@ Note that all of these commands will only be reflected in active CLI sessions on
 
 You can install an extension using `qwen extensions install` with either a GitHub URL or a local path`.
 
-Note that we create a copy of the installed extension, so you will need to run `qwen extensions update` to pull in changes from both locally-defined extensions and those on GitHub.
+Note that we create a copy of the installed extension, so you will need to run `ollama-code extensions update` to pull in changes from both locally-defined extensions and those on GitHub.
 
 ```
 qwen extensions install https://github.com/qwen-cli-extensions/security
@@ -44,12 +44,12 @@ This is useful if you have an extension disabled at the top-level and only enabl
 
 ### Updating an extension
 
-For extensions installed from a local path or a git repository, you can explicitly update to the latest version (as reflected in the `qwen-extension.json` `version` field) with `qwen extensions update extension-name`.
+For extensions installed from a local path or a git repository, you can explicitly update to the latest version (as reflected in the `ollama-code-extension.json` `version` field) with `ollama-code extensions update extension-name`.
 
 You can update all extensions with:
 
 ```
-qwen extensions update --all
+ollama-code extensions update --all
 ```
 
 ## Extension creation
@@ -70,7 +70,7 @@ qwen extensions new path/to/directory custom-commands
 
 The `qwen extensions link` command will create a symbolic link from the extension installation directory to the development path.
 
-This is useful so you don't have to run `qwen extensions update` every time you make changes you'd like to test.
+This is useful so you don't have to run `ollama-code extensions update` every time you make changes you'd like to test.
 
 ```
 qwen extensions link path/to/directory
@@ -80,13 +80,13 @@ qwen extensions link path/to/directory
 
 On startup, Qwen Code looks for extensions in `<home>/.ollama-code/extensions`
 
-Extensions exist as a directory that contains a `qwen-extension.json` file. For example:
+Extensions exist as a directory that contains a `ollama-code-extension.json` file. For example:
 
-`<home>/.ollama-code/extensions/my-extension/qwen-extension.json`
+`<home>/.ollama-code/extensions/my-extension/ollama-code-extension.json`
 
-### `qwen-extension.json`
+### `ollama-code-extension.json`
 
-The `qwen-extension.json` file contains the configuration for the extension. The file has the following structure:
+The `ollama-code-extension.json` file contains the configuration for the extension. The file has the following structure:
 
 ```json
 {
@@ -121,7 +121,7 @@ An extension named `gcp` with the following structure:
 
 ```
 .ollama-code/extensions/gcp/
-├── qwen-extension.json
+├── ollama-code-extension.json
 └── commands/
     ├── deploy.toml
     └── gcs/
@@ -147,12 +147,12 @@ For example, if both a user and the `gcp` extension define a `deploy` command:
 
 ## Variables
 
-Qwen Code extensions allow variable substitution in `qwen-extension.json`. This can be useful if e.g., you need the current directory to run an MCP server using `"cwd": "${extensionPath}${/}run.ts"`.
+Qwen Code extensions allow variable substitution in `ollama-code-extension.json`. This can be useful if e.g., you need the current directory to run an MCP server using `"cwd": "${extensionPath}${/}run.ts"`.
 
 **Supported variables:**
 
-| variable                   | description                                                                                                                                                   |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| variable                   | description                                                                                                                                                          |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `${extensionPath}`         | The fully-qualified path of the extension in the user's filesystem e.g., '/Users/username/.ollama-code/extensions/example-extension'. This will not unwrap symlinks. |
-| `${workspacePath}`         | The fully-qualified path of the current workspace.                                                                                                            |
-| `${/} or ${pathSeparator}` | The path separator (differs per OS).                                                                                                                          |
+| `${workspacePath}`         | The fully-qualified path of the current workspace.                                                                                                                   |
+| `${/} or ${pathSeparator}` | The path separator (differs per OS).                                                                                                                                 |

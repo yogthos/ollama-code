@@ -31,7 +31,7 @@ export const useQwenAuth = (
   _settings: LoadedSettings,
   _isAuthenticating: boolean,
 ) => {
-  const [qwenAuthState, setQwenAuthState] = useState<QwenAuthState>({
+  const [ollamaAuthState, setQwenAuthState] = useState<QwenAuthState>({
     isQwenAuthenticating: false,
     deviceAuth: null,
     authStatus: 'idle',
@@ -51,7 +51,7 @@ export const useQwenAuth = (
   }, []);
 
   return {
-    ...qwenAuthState,
+    ...ollamaAuthState,
     isQwenAuth,
     cancelQwenAuth,
   };

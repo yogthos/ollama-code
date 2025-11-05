@@ -208,16 +208,16 @@ class GrepToolInvocation extends BaseToolInvocation<
       pattern,
     ];
 
-    // Add file exclusions from .gitignore and .qwenignore
+    // Add file exclusions from .gitignore and .ollamaignore
     const filteringOptions = this.getFileFilteringOptions();
     if (!filteringOptions.respectGitIgnore) {
       rgArgs.push('--no-ignore-vcs');
     }
 
-    if (filteringOptions.respectQwenIgnore) {
+    if (filteringOptions.respectOllamaIgnore) {
       const qwenIgnorePath = path.join(
         this.config.getTargetDir(),
-        '.qwenignore',
+        '.ollamaignore',
       );
       if (fs.existsSync(qwenIgnorePath)) {
         rgArgs.push('--ignore-file', qwenIgnorePath);
@@ -290,9 +290,9 @@ class GrepToolInvocation extends BaseToolInvocation<
       respectGitIgnore:
         options?.respectGitIgnore ??
         DEFAULT_FILE_FILTERING_OPTIONS.respectGitIgnore,
-      respectQwenIgnore:
-        options?.respectQwenIgnore ??
-        DEFAULT_FILE_FILTERING_OPTIONS.respectQwenIgnore,
+      respectOllamaIgnore:
+        options?.respectOllamaIgnore ??
+        DEFAULT_FILE_FILTERING_OPTIONS.respectOllamaIgnore,
     };
   }
 

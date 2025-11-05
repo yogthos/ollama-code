@@ -678,13 +678,13 @@ const SETTINGS_SCHEMA = {
             description: 'Respect .gitignore files when searching',
             showInDialog: true,
           },
-          respectQwenIgnore: {
+          respectOllamaIgnore: {
             type: 'boolean',
-            label: 'Respect .qwenignore',
+            label: 'Respect .ollamaignore',
             category: 'Context',
             requiresRestart: true,
             default: true,
-            description: 'Respect .qwenignore files when searching',
+            description: 'Respect .ollamaignore files when searching',
             showInDialog: true,
           },
           enableRecursiveFileSearch: {
@@ -978,7 +978,8 @@ const SETTINGS_SCHEMA = {
             category: 'Security',
             requiresRestart: true,
             default: undefined as string | undefined,
-            description: 'Selected authentication type (automatically set to Ollama).',
+            description:
+              'Selected authentication type (automatically set to Ollama).',
             showInDialog: false,
           },
           baseUrl: {
@@ -987,7 +988,8 @@ const SETTINGS_SCHEMA = {
             category: 'Security',
             requiresRestart: true,
             default: 'http://localhost:11434/v1' as string | undefined,
-            description: 'Base URL for Ollama server. Can also be set via OLLAMA_CODE_BASE_URL environment variable.',
+            description:
+              'Base URL for Ollama server. Can also be set via OLLAMA_CODE_BASE_URL environment variable.',
             showInDialog: true,
           },
         },

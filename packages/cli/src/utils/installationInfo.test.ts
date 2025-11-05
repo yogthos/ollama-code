@@ -181,7 +181,9 @@ describe('getInstallationInfo', () => {
     const info = getInstallationInfo(projectRoot, false);
     expect(info.packageManager).toBe(PackageManager.PNPM);
     expect(info.isGlobal).toBe(true);
-    expect(info.updateCommand).toBe('pnpm add -g @yogthos/ollama-code/qwen-code@latest');
+    expect(info.updateCommand).toBe(
+      'pnpm add -g @yogthos/ollama-code/ollama-code@latest',
+    );
     expect(info.updateMessage).toContain('Attempting to automatically update');
 
     const infoDisabled = getInstallationInfo(projectRoot, true);
@@ -200,7 +202,7 @@ describe('getInstallationInfo', () => {
     expect(info.packageManager).toBe(PackageManager.YARN);
     expect(info.isGlobal).toBe(true);
     expect(info.updateCommand).toBe(
-      'yarn global add @yogthos/ollama-code/qwen-code@latest',
+      'yarn global add @yogthos/ollama-code/ollama-code@latest',
     );
     expect(info.updateMessage).toContain('Attempting to automatically update');
 
@@ -219,7 +221,9 @@ describe('getInstallationInfo', () => {
     const info = getInstallationInfo(projectRoot, false);
     expect(info.packageManager).toBe(PackageManager.BUN);
     expect(info.isGlobal).toBe(true);
-    expect(info.updateCommand).toBe('bun add -g @yogthos/ollama-code/qwen-code@latest');
+    expect(info.updateCommand).toBe(
+      'bun add -g @yogthos/ollama-code/ollama-code@latest',
+    );
     expect(info.updateMessage).toContain('Attempting to automatically update');
 
     const infoDisabled = getInstallationInfo(projectRoot, true);
@@ -305,7 +309,7 @@ describe('getInstallationInfo', () => {
     expect(info.packageManager).toBe(PackageManager.NPM);
     expect(info.isGlobal).toBe(true);
     expect(info.updateCommand).toBe(
-      'npm install -g @yogthos/ollama-code/qwen-code@latest',
+      'npm install -g @yogthos/ollama-code/ollama-code@latest',
     );
     expect(info.updateMessage).toContain('Attempting to automatically update');
 

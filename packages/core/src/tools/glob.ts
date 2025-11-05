@@ -76,7 +76,7 @@ export interface GlobToolParams {
   respect_git_ignore?: boolean;
 
   /**
-   * Whether to respect .qwenignore patterns (optional, defaults to true)
+   * Whether to respect .ollamaignore patterns (optional, defaults to true)
    */
   respect_qwen_ignore?: boolean;
 }
@@ -165,16 +165,16 @@ class GlobToolInvocation extends BaseToolInvocation<
         path.relative(this.config.getTargetDir(), p.fullpath()),
       );
 
-      const { filteredPaths, gitIgnoredCount, qwenIgnoredCount } =
+      const { filteredPaths, gitIgnoredCount, ollamaIgnoredCount } =
         fileDiscovery.filterFilesWithReport(relativePaths, {
           respectGitIgnore:
             this.params?.respect_git_ignore ??
             this.config.getFileFilteringOptions().respectGitIgnore ??
             DEFAULT_FILE_FILTERING_OPTIONS.respectGitIgnore,
-          respectQwenIgnore:
+          respectOllamaIgnore:
             this.params?.respect_qwen_ignore ??
-            this.config.getFileFilteringOptions().respectQwenIgnore ??
-            DEFAULT_FILE_FILTERING_OPTIONS.respectQwenIgnore,
+            this.config.getFileFilteringOptions().respectOllamaIgnore ??
+            DEFAULT_FILE_FILTERING_OPTIONS.respectOllamaIgnore,
         });
 
       const filteredAbsolutePaths = new Set(
@@ -195,8 +195,8 @@ class GlobToolInvocation extends BaseToolInvocation<
         if (gitIgnoredCount > 0) {
           message += ` (${gitIgnoredCount} files were git-ignored)`;
         }
-        if (qwenIgnoredCount > 0) {
-          message += ` (${qwenIgnoredCount} files were qwen-ignored)`;
+        if (ollamaIgnoredCount > 0) {
+          message += ` (${ollamaIgnoredCount} files were ollama-ignored)`;
         }
         return {
           llmContent: message,
@@ -230,8 +230,8 @@ class GlobToolInvocation extends BaseToolInvocation<
       if (gitIgnoredCount > 0) {
         resultMessage += ` (${gitIgnoredCount} additional files were git-ignored)`;
       }
-      if (qwenIgnoredCount > 0) {
-        resultMessage += ` (${qwenIgnoredCount} additional files were qwen-ignored)`;
+      if (ollamaIgnoredCount > 0) {
+        resultMessage += ` (${ollamaIgnoredCount} additional files were ollama-ignored)`;
       }
       resultMessage += `, sorted by modification time (newest first):\n${fileListDescription}`;
 
@@ -292,7 +292,7 @@ export class GlobTool extends BaseDeclarativeTool<GlobToolParams, ToolResult> {
           },
           respect_qwen_ignore: {
             description:
-              'Optional: Whether to respect .qwenignore patterns when finding files. Defaults to true.',
+              'Optional: Whether to respect .ollamaignore patterns when finding files. Defaults to true.',
             type: 'boolean',
           },
         },

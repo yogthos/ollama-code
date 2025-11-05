@@ -130,7 +130,7 @@ describe('bfsFileSearch', () => {
         fileService,
         fileFilteringOptions: {
           respectGitIgnore: true,
-          respectQwenIgnore: true,
+          respectOllamaIgnore: true,
         },
       });
 
@@ -138,7 +138,7 @@ describe('bfsFileSearch', () => {
     });
 
     it('should ignore qwenignored files', async () => {
-      await createTestFile('node_modules/', 'project', '.qwenignore');
+      await createTestFile('node_modules/', 'project', '.ollamaignore');
       await createTestFile('content', 'project', 'node_modules', 'target.txt');
       const targetFilePath = await createTestFile(
         'content',
@@ -153,7 +153,7 @@ describe('bfsFileSearch', () => {
         fileService,
         fileFilteringOptions: {
           respectGitIgnore: false,
-          respectQwenIgnore: true,
+          respectOllamaIgnore: true,
         },
       });
 
@@ -182,7 +182,7 @@ describe('bfsFileSearch', () => {
         fileService,
         fileFilteringOptions: {
           respectGitIgnore: false,
-          respectQwenIgnore: false,
+          respectOllamaIgnore: false,
         },
       });
 

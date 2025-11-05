@@ -79,10 +79,10 @@ describe('update tests', () => {
 
   beforeEach(() => {
     tempHomeDir = fs.mkdtempSync(
-      path.join(os.tmpdir(), 'qwen-code-test-home-'),
+      path.join(os.tmpdir(), 'ollama-code-test-home-'),
     );
     tempWorkspaceDir = fs.mkdtempSync(
-      path.join(tempHomeDir, 'qwen-code-test-workspace-'),
+      path.join(tempHomeDir, 'ollama-code-test-workspace-'),
     );
     vi.mocked(os.homedir).mockReturnValue(tempHomeDir);
     userExtensionsDir = path.join(tempHomeDir, OLLAMA_CODE_DIR, 'extensions');
@@ -105,7 +105,7 @@ describe('update tests', () => {
   describe('updateExtension', () => {
     it('should update a git-installed extension', async () => {
       const gitUrl = 'https://github.com/google/gemini-extensions.git';
-      const extensionName = 'qwen-extensions';
+      const extensionName = 'ollama-code-extensions';
       const targetExtDir = path.join(userExtensionsDir, extensionName);
       const metadataPath = path.join(targetExtDir, INSTALL_METADATA_FILENAME);
 
@@ -148,7 +148,7 @@ describe('update tests', () => {
       );
 
       expect(updateInfo).toEqual({
-        name: 'qwen-extensions',
+        name: 'ollama-code-extensions',
         originalVersion: '1.0.0',
         updatedVersion: '1.1.0',
       });

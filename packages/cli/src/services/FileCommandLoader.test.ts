@@ -529,7 +529,7 @@ describe('FileCommandLoader', () => {
       ).getProjectCommandsDir();
       const extensionDir = path.join(
         process.cwd(),
-        '.qwen/extensions/test-ext',
+        '.ollama-code/extensions/test-ext',
       );
 
       mock({
@@ -540,7 +540,7 @@ describe('FileCommandLoader', () => {
           'project.toml': 'prompt = "Project command"',
         },
         [extensionDir]: {
-          'qwen-extension.json': JSON.stringify({
+          'ollama-extension.json': JSON.stringify({
             name: 'test-ext',
             version: '1.0.0',
           }),
@@ -582,12 +582,12 @@ describe('FileCommandLoader', () => {
       ).getProjectCommandsDir();
       const extensionDir = path.join(
         process.cwd(),
-        '.qwen/extensions/test-ext',
+        '.ollama-code/extensions/test-ext',
       );
 
       mock({
         [extensionDir]: {
-          'qwen-extension.json': JSON.stringify({
+          'ollama-extension.json': JSON.stringify({
             name: 'test-ext',
             version: '1.0.0',
           }),
@@ -678,16 +678,16 @@ describe('FileCommandLoader', () => {
     it('only loads commands from active extensions', async () => {
       const extensionDir1 = path.join(
         process.cwd(),
-        '.qwen/extensions/active-ext',
+        '.ollama-code/extensions/active-ext',
       );
       const extensionDir2 = path.join(
         process.cwd(),
-        '.qwen/extensions/inactive-ext',
+        '.ollama-code/extensions/inactive-ext',
       );
 
       mock({
         [extensionDir1]: {
-          'qwen-extension.json': JSON.stringify({
+          'ollama-extension.json': JSON.stringify({
             name: 'active-ext',
             version: '1.0.0',
           }),
@@ -696,7 +696,7 @@ describe('FileCommandLoader', () => {
           },
         },
         [extensionDir2]: {
-          'qwen-extension.json': JSON.stringify({
+          'ollama-extension.json': JSON.stringify({
             name: 'inactive-ext',
             version: '1.0.0',
           }),
@@ -737,12 +737,12 @@ describe('FileCommandLoader', () => {
     it('handles missing extension commands directory gracefully', async () => {
       const extensionDir = path.join(
         process.cwd(),
-        '.qwen/extensions/no-commands',
+        '.ollama-code/extensions/no-commands',
       );
 
       mock({
         [extensionDir]: {
-          'qwen-extension.json': JSON.stringify({
+          'ollama-extension.json': JSON.stringify({
             name: 'no-commands',
             version: '1.0.0',
           }),
@@ -769,11 +769,14 @@ describe('FileCommandLoader', () => {
     });
 
     it('handles nested command structure in extensions', async () => {
-      const extensionDir = path.join(process.cwd(), '.qwen/extensions/a');
+      const extensionDir = path.join(
+        process.cwd(),
+        '.ollama-code/extensions/a',
+      );
 
       mock({
         [extensionDir]: {
-          'qwen-extension.json': JSON.stringify({
+          'ollama-extension.json': JSON.stringify({
             name: 'a',
             version: '1.0.0',
           }),

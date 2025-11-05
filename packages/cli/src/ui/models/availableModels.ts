@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { AuthType, DEFAULT_QWEN_MODEL } from '@yogthos/ollama-code-core';
+import { AuthType, DEFAULT_OLLAMA_MODEL } from '@yogthos/ollama-code-core';
 
 export type AvailableModel = {
   id: string;
@@ -14,14 +14,14 @@ export type AvailableModel = {
 };
 
 export const MAINLINE_VLM = 'vision-model';
-export const MAINLINE_CODER = DEFAULT_QWEN_MODEL;
+export const MAINLINE_CODER = DEFAULT_OLLAMA_MODEL;
 
 export const AVAILABLE_MODELS_QWEN: AvailableModel[] = [
   {
     id: MAINLINE_CODER,
     label: MAINLINE_CODER,
     description:
-      'The latest Qwen Coder model from Alibaba Cloud ModelStudio (version: qwen3-coder-plus-2025-09-23)',
+      'The latest Ollama Coder model from Alibaba Cloud ModelStudio (version: qwen3-coder-plus-2025-09-23)',
   },
   {
     id: MAINLINE_VLM,
@@ -59,11 +59,14 @@ export function getAvailableModelsForAuthType(
   switch (authType) {
     case AuthType.USE_OLLAMA: {
       // Return Ollama models - can be configured via environment
-      const ollamaModel = process.env['OLLAMA_CODE_MODEL'] || 'qwen2.5-coder:7b';
-      return [{
-        id: ollamaModel,
-        label: ollamaModel,
-      }];
+      const ollamaModel =
+        process.env['OLLAMA_CODE_MODEL'] || 'qwen2.5-coder:7b';
+      return [
+        {
+          id: ollamaModel,
+          label: ollamaModel,
+        },
+      ];
     }
     default:
       // For other auth types, return empty array for now

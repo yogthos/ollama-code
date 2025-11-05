@@ -202,25 +202,25 @@ export async function handleAtCommand({
       respectFileIgnore.respectGitIgnore &&
       fileDiscovery.shouldIgnoreFile(pathName, {
         respectGitIgnore: true,
-        respectQwenIgnore: false,
+        respectOllamaIgnore: false,
       });
     const qwenIgnored =
-      respectFileIgnore.respectQwenIgnore &&
+      respectFileIgnore.respectOllamaIgnore &&
       fileDiscovery.shouldIgnoreFile(pathName, {
         respectGitIgnore: false,
-        respectQwenIgnore: true,
+        respectOllamaIgnore: true,
       });
 
     if (gitIgnored || qwenIgnored) {
       const reason =
-        gitIgnored && qwenIgnored ? 'both' : gitIgnored ? 'git' : 'qwen';
+        gitIgnored && qwenIgnored ? 'both' : gitIgnored ? 'git' : 'ollama';
       ignoredByReason[reason].push(pathName);
       const reasonText =
         reason === 'both'
           ? 'ignored by both git and qwen'
           : reason === 'git'
             ? 'git-ignored'
-            : 'qwen-ignored';
+            : 'ollama-ignored';
       onDebugMessage(`Path ${pathName} is ${reasonText} and will be skipped.`);
       continue;
     }
@@ -356,7 +356,7 @@ export async function handleAtCommand({
   // Inform user about ignored paths
   const totalIgnored =
     ignoredByReason['git'].length +
-    ignoredByReason['qwen'].length +
+    ignoredByReason['ollama'].length +
     ignoredByReason['both'].length;
 
   if (totalIgnored > 0) {
@@ -364,8 +364,8 @@ export async function handleAtCommand({
     if (ignoredByReason['git'].length) {
       messages.push(`Git-ignored: ${ignoredByReason['git'].join(', ')}`);
     }
-    if (ignoredByReason['qwen'].length) {
-      messages.push(`Qwen-ignored: ${ignoredByReason['qwen'].join(', ')}`);
+    if (ignoredByReason['ollama'].length) {
+      messages.push(`Qwen-ignored: ${ignoredByReason['ollama'].join(', ')}`);
     }
     if (ignoredByReason['both'].length) {
       messages.push(`Ignored by both: ${ignoredByReason['both'].join(', ')}`);
@@ -399,7 +399,7 @@ export async function handleAtCommand({
     paths: pathSpecsToRead,
     file_filtering_options: {
       respect_git_ignore: respectFileIgnore.respectGitIgnore,
-      respect_qwen_ignore: respectFileIgnore.respectQwenIgnore,
+      respect_qwen_ignore: respectFileIgnore.respectOllamaIgnore,
     },
     // Use configuration setting
   };

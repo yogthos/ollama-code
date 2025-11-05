@@ -40,10 +40,13 @@ import { ExtensionEnablementManager } from './extensions/extensionEnablement.js'
 import chalk from 'chalk';
 import type { ConfirmationRequest } from '../ui/types.js';
 
-export const EXTENSIONS_DIRECTORY_NAME = path.join(OLLAMA_CODE_DIR, 'extensions');
+export const EXTENSIONS_DIRECTORY_NAME = path.join(
+  OLLAMA_CODE_DIR,
+  'extensions',
+);
 
-export const EXTENSIONS_CONFIG_FILENAME = 'qwen-extension.json';
-export const INSTALL_METADATA_FILENAME = '.qwen-extension-install.json';
+export const EXTENSIONS_CONFIG_FILENAME = 'ollama-extension.json';
+export const INSTALL_METADATA_FILENAME = '.ollama-extension-install.json';
 
 export interface Extension {
   path: string;
@@ -90,7 +93,9 @@ export class ExtensionStorage {
   }
 
   static async createTmpDir(): Promise<string> {
-    return await fs.promises.mkdtemp(path.join(os.tmpdir(), 'qwen-extension'));
+    return await fs.promises.mkdtemp(
+      path.join(os.tmpdir(), 'ollama-code-extension'),
+    );
   }
 }
 

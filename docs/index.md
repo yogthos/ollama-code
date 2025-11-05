@@ -1,11 +1,11 @@
-# Welcome to Qwen Code documentation
+# Welcome to Ollama Code documentation
 
-Ollama Code is a powerful command-line AI workflow tool adapted from [**Gemini CLI**](https://github.com/google-gemini/gemini-cli) ([details](./README.gemini.md)), specifically optimized for [Qwen3-Coder](https://github.com/QwenLM/Qwen3-Coder) models. It enhances your development workflow with advanced code understanding, automated tasks, and intelligent assistance.
+Ollama Code is a powerful command-line AI workflow tool that uses your local Ollama server for private, offline AI assistance. It enhances your development workflow with advanced code understanding, automated tasks, and intelligent assistance.
 
-## 🚀 Why Choose Qwen Code?
+## 🚀 Why Choose Ollama Code?
 
-- 🎯 **Free Tier:** Up to 60 requests/min and 2,000 requests/day with your [QwenChat](https://chat.ollama-code.ai/) account.
-- 🧠 **Advanced Model:** Specially optimized for [Qwen3-Coder](https://github.com/QwenLM/Qwen3-Coder) for superior code understanding and assistance.
+- 🔒 **Privacy-First:** All processing happens locally on your machine
+- 🧠 **Local Models:** Works with any Ollama models for superior code understanding and assistance.
 - 🏆 **Comprehensive Features:** Includes subagents, Plan Mode, TodoWrite, vision model support, and full OpenAI API compatibility—all seamlessly integrated.
 - 🔧 **Built-in & Extensible Tools:** Includes file system operations, shell command execution, web fetch/search, and more—all easily extended via the Model Context Protocol (MCP) for custom integrations.
 - 💻 **Developer-Centric:** Built for terminal-first workflows—perfect for command-line enthusiasts.
@@ -25,7 +25,7 @@ curl -qL https://www.npmjs.com/install.sh | sh
 
 ```bash
 npm install -g @ollama-code/ollama-code@latest
-qwen --version
+ollama-code --version
 ```
 
 ### Install from source
@@ -47,7 +47,7 @@ brew install ollama-code
 
 ```bash
 # Start Qwen Code
-qwen
+ollama-code
 
 # Example commands
 > Explain this codebase structure
@@ -106,13 +106,13 @@ You can also set the behavior via command line:
 
 ```bash
 # Switch once per query
-qwen --vlm-switch-mode once
+ollama-code --vlm-switch-mode once
 
 # Switch for entire session
-qwen --vlm-switch-mode session
+ollama-code --vlm-switch-mode session
 
 # Never switch automatically
-qwen --vlm-switch-mode persist
+ollama-code --vlm-switch-mode persist
 ```
 
 #### Disable Vision Models (Optional)
@@ -139,13 +139,13 @@ The easiest way to get started - completely free with generous quotas:
 
 ```bash
 # Just run this command and follow the browser authentication
-qwen
+ollama-code
 ```
 
 **What happens:**
 
 1. **Instant Setup**: CLI opens your browser automatically
-2. **One-Click Login**: Authenticate with your qwen.ai account
+2. **One-Click Login**: Authenticate with your ollama-code.ai account
 3. **Automatic Management**: Credentials cached locally for future use
 4. **No Configuration**: Zero setup required - just start coding!
 
@@ -194,7 +194,7 @@ Use API keys for OpenAI or other compatible providers:
 ```bash
 export OPENAI_API_KEY="your_api_key_here"
 export OPENAI_BASE_URL="https://dashscope.aliyuncs.com/compatible-mode/v1"
-export OPENAI_MODEL="qwen3-coder-plus"
+export OPENAI_MODEL="ollama-code3-coder-plus"
 ```
 
 **Option 2: ModelScope (Free Tier)** ([Apply for API Key](https://modelscope.cn/docs/model-service/API-Inference/intro))
@@ -218,7 +218,7 @@ export OPENAI_MODEL="Qwen/Qwen3-Coder-480B-A35B-Instruct"
 ```bash
 export OPENAI_API_KEY="your_api_key_here"
 export OPENAI_BASE_URL="https://dashscope-intl.aliyuncs.com/compatible-mode/v1"
-export OPENAI_MODEL="qwen3-coder-plus"
+export OPENAI_MODEL="ollama-code3-coder-plus"
 ```
 
 **Option 2: OpenRouter (Free Tier Available)** ([Apply for API Key](https://openrouter.ai/))
@@ -226,7 +226,7 @@ export OPENAI_MODEL="qwen3-coder-plus"
 ```bash
 export OPENAI_API_KEY="your_api_key_here"
 export OPENAI_BASE_URL="https://openrouter.ai/api/v1"
-export OPENAI_MODEL="qwen/qwen3-coder:free"
+export OPENAI_MODEL="ollama-code/ollama-code3-coder:free"
 ```
 
 </details>
@@ -237,7 +237,7 @@ export OPENAI_MODEL="qwen/qwen3-coder:free"
 
 ```bash
 cd your-project/
-qwen
+ollama-code
 
 # Architecture analysis
 > Describe the main pieces of this system's architecture

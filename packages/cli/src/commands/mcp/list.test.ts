@@ -28,9 +28,9 @@ vi.mock('@yogthos/ollama-code-core', () => ({
     DISCONNECTED: 'DISCONNECTED',
   },
   Storage: vi.fn().mockImplementation((_cwd: string) => ({
-    getGlobalSettingsPath: () => '/tmp/qwen/settings.json',
-    getWorkspaceSettingsPath: () => '/tmp/qwen/workspace-settings.json',
-    getProjectTempDir: () => '/test/home/.qwen/tmp/mocked_hash',
+    getGlobalSettingsPath: () => '/tmp/ollama-code/settings.json',
+    getWorkspaceSettingsPath: () => '/tmp/ollama-code/workspace-settings.json',
+    getProjectTempDir: () => '/test/home/.ollama-code/tmp/mocked_hash',
   })),
   OLLAMA_CODE_CONFIG_DIR: '.ollama-code',
   getErrorMessage: (e: unknown) => (e instanceof Error ? e.message : String(e)),

@@ -104,7 +104,11 @@ describe('loadServerHierarchicalMemory', () => {
         'Src directory memory',
       ); // Untrusted
 
-      const filepath = path.join(homedir, OLLAMA_CODE_DIR, DEFAULT_CONTEXT_FILENAME);
+      const filepath = path.join(
+        homedir,
+        OLLAMA_CODE_DIR,
+        DEFAULT_CONTEXT_FILENAME,
+      );
       await createTestFile(filepath, 'default context content'); // In user home dir (outside untrusted space).
       const { fileCount, memoryContent } = await loadServerHierarchicalMemory(
         cwd,
@@ -344,7 +348,7 @@ describe('loadServerHierarchicalMemory', () => {
       'tree',
       {
         respectGitIgnore: true,
-        respectQwenIgnore: true,
+        respectOllamaIgnore: true,
       },
       200, // maxDirs parameter
     );
@@ -377,7 +381,7 @@ describe('loadServerHierarchicalMemory', () => {
       'tree', // importFormat
       {
         respectGitIgnore: true,
-        respectQwenIgnore: true,
+        respectOllamaIgnore: true,
       },
       1, // maxDirs
     );

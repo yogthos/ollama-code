@@ -13,7 +13,7 @@ import { setGeminiMdFilename as mockSetGeminiMdFilename } from '../tools/memoryT
 import {
   DEFAULT_TELEMETRY_TARGET,
   DEFAULT_OTLP_ENDPOINT,
-  QwenLogger,
+  OllamaLogger,
 } from '../telemetry/index.js';
 import type { ContentGeneratorConfig } from '../core/contentGenerator.js';
 import { DEFAULT_OLLAMA_BASE_URL } from '../core/openaiContentGenerator/constants.js';
@@ -189,7 +189,7 @@ describe('Server Config (config.ts)', () => {
   beforeEach(() => {
     // Reset mocks if necessary
     vi.clearAllMocks();
-    vi.spyOn(QwenLogger.prototype, 'logStartSessionEvent').mockImplementation(
+    vi.spyOn(OllamaLogger.prototype, 'logStartSessionEvent').mockImplementation(
       () => undefined,
     );
   });
@@ -451,7 +451,9 @@ describe('Server Config (config.ts)', () => {
       });
       await config.refreshAuth(AuthType.USE_OLLAMA);
 
-      expect(QwenLogger.prototype.logStartSessionEvent).toHaveBeenCalledOnce();
+      expect(
+        OllamaLogger.prototype.logStartSessionEvent,
+      ).toHaveBeenCalledOnce();
     });
   });
 

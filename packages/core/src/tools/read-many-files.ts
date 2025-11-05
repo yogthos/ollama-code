@@ -69,7 +69,7 @@ export interface ReadManyFilesParams {
   useDefaultExcludes?: boolean;
 
   /**
-   * Whether to respect .gitignore and .qwenignore patterns (optional, defaults to true)
+   * Whether to respect .gitignore and .ollamaignore patterns (optional, defaults to true)
    */
   file_filtering_options?: {
     respect_git_ignore?: boolean;
@@ -130,17 +130,17 @@ ${this.config.getTargetDir()}
     // Determine the final list of exclusion patterns exactly as in execute method
     const paramExcludes = this.params.exclude || [];
     const paramUseDefaultExcludes = this.params.useDefaultExcludes !== false;
-    const qwenIgnorePatterns = this.config
+    const ollamaIgnorePatterns = this.config
       .getFileService()
-      .getQwenIgnorePatterns();
+      .getOllamaIgnorePatterns();
     const finalExclusionPatternsForDescription: string[] =
       paramUseDefaultExcludes
         ? [
             ...getDefaultExcludes(this.config),
             ...paramExcludes,
-            ...qwenIgnorePatterns,
+            ...ollamaIgnorePatterns,
           ]
-        : [...paramExcludes, ...qwenIgnorePatterns];
+        : [...paramExcludes, ...ollamaIgnorePatterns];
 
     let excludeDesc = `Excluding: ${
       finalExclusionPatternsForDescription.length > 0
@@ -153,13 +153,13 @@ ${finalExclusionPatternsForDescription
         : 'none specified'
     }`;
 
-    // Add a note if .qwenignore patterns contributed to the final list of exclusions
-    if (qwenIgnorePatterns.length > 0) {
-      const geminiPatternsInEffect = qwenIgnorePatterns.filter((p) =>
+    // Add a note if .ollamaignore patterns contributed to the final list of exclusions
+    if (ollamaIgnorePatterns.length > 0) {
+      const geminiPatternsInEffect = ollamaIgnorePatterns.filter((p) =>
         finalExclusionPatternsForDescription.includes(p),
       ).length;
       if (geminiPatternsInEffect > 0) {
-        excludeDesc += ` (includes ${geminiPatternsInEffect} from .qwenignore)`;
+        excludeDesc += ` (includes ${geminiPatternsInEffect} from .ollamaignore)`;
       }
     }
 
@@ -222,16 +222,16 @@ ${finalExclusionPatternsForDescription
       );
 
       const fileDiscovery = this.config.getFileService();
-      const { filteredPaths, gitIgnoredCount, qwenIgnoredCount } =
+      const { filteredPaths, gitIgnoredCount, ollamaIgnoredCount } =
         fileDiscovery.filterFilesWithReport(relativeEntries, {
           respectGitIgnore:
             this.params.file_filtering_options?.respect_git_ignore ??
             this.config.getFileFilteringOptions().respectGitIgnore ??
             DEFAULT_FILE_FILTERING_OPTIONS.respectGitIgnore,
-          respectQwenIgnore:
+          respectOllamaIgnore:
             this.params.file_filtering_options?.respect_qwen_ignore ??
-            this.config.getFileFilteringOptions().respectQwenIgnore ??
-            DEFAULT_FILE_FILTERING_OPTIONS.respectQwenIgnore,
+            this.config.getFileFilteringOptions().respectOllamaIgnore ??
+            DEFAULT_FILE_FILTERING_OPTIONS.respectOllamaIgnore,
         });
 
       for (const relativePath of filteredPaths) {
@@ -258,11 +258,11 @@ ${finalExclusionPatternsForDescription
         });
       }
 
-      // Add info about qwen-ignored files if any were filtered
-      if (qwenIgnoredCount > 0) {
+      // Add info about ollama-ignored files if any were filtered
+      if (ollamaIgnoredCount > 0) {
         skippedFiles.push({
-          path: `${qwenIgnoredCount} file(s)`,
-          reason: 'qwen ignored',
+          path: `${ollamaIgnoredCount} file(s)`,
+          reason: 'ollama ignored',
         });
       }
     } catch (error) {
@@ -530,7 +530,7 @@ export class ReadManyFilesTool extends BaseDeclarativeTool<
         },
         file_filtering_options: {
           description:
-            'Whether to respect ignore patterns from .gitignore or .qwenignore',
+            'Whether to respect ignore patterns from .gitignore or .ollamaignore',
           type: 'object',
           properties: {
             respect_git_ignore: {
@@ -540,7 +540,7 @@ export class ReadManyFilesTool extends BaseDeclarativeTool<
             },
             respect_qwen_ignore: {
               description:
-                'Optional: Whether to respect .qwenignore patterns when listing files. Defaults to true.',
+                'Optional: Whether to respect .ollamaignore patterns when listing files. Defaults to true.',
               type: 'boolean',
             },
           },

@@ -178,7 +178,7 @@ function entrypoint(workdir: string, cliArgs: string[]): string[] {
         : 'npm rebuild && npm run start --'
       : process.env['DEBUG']
         ? `node --inspect-brk=0.0.0.0:${process.env['DEBUG_PORT'] || '9229'} $(which qwen)`
-        : 'qwen';
+        : 'ollama';
 
   const args = [...shellCmds, cliCmd, ...quotedCliArgs];
   return ['bash', '-c', args.join(' ')];

@@ -8,7 +8,7 @@ import type { Content, FunctionDeclaration } from '@google/genai';
 
 /**
  * Represents the storage level for a subagent configuration.
- * - 'project': Stored in `.qwen/agents/` within the project directory
+ * - 'project': Stored in `.ollama-code/agents/` within the project directory
  * - 'user': Stored in `~/.ollama-code/agents/` in the user's home directory
  * - 'builtin': Built-in agents embedded in the codebase, always available
  */

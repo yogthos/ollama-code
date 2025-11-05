@@ -242,7 +242,7 @@ export function CreationSummary({
           <Text color={theme.text.primary}>Location: </Text>
           <Text>
             {state.location === 'project'
-              ? 'Project Level (.qwen/agents/)'
+              ? 'Project Level (.ollama-code/agents/)'
               : 'User Level (~/.ollama-code/agents/)'}
           </Text>
         </Box>

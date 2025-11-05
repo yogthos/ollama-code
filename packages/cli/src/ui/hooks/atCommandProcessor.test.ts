@@ -58,7 +58,7 @@ describe('handleAtCommand', () => {
       getFileFilteringRespectQwenIgnore: () => true,
       getFileFilteringOptions: () => ({
         respectGitIgnore: true,
-        respectQwenIgnore: true,
+        respectOllamaIgnore: true,
       }),
       getFileSystemService: () => new StandardFileSystemService(),
       getEnableRecursiveFileSearch: vi.fn(() => true),
@@ -579,9 +579,9 @@ describe('handleAtCommand', () => {
   });
 
   describe('qwen-ignore filtering', () => {
-    it('should skip qwen-ignored files in @ commands', async () => {
+    it('should skip ollama-ignored files in @ commands', async () => {
       await createTestFile(
-        path.join(testRootDir, '.qwenignore'),
+        path.join(testRootDir, '.ollamaignore'),
         'build/output.js',
       );
       const qwenIgnoredFile = await createTestFile(
@@ -604,16 +604,16 @@ describe('handleAtCommand', () => {
         shouldProceed: true,
       });
       expect(mockOnDebugMessage).toHaveBeenCalledWith(
-        `Path ${qwenIgnoredFile} is qwen-ignored and will be skipped.`,
+        `Path ${qwenIgnoredFile} is ollama-ignored and will be skipped.`,
       );
       expect(mockOnDebugMessage).toHaveBeenCalledWith(
         `Ignored 1 files:\nQwen-ignored: ${qwenIgnoredFile}`,
       );
     });
   });
-  it('should process non-ignored files when .qwenignore is present', async () => {
+  it('should process non-ignored files when .ollamaignore is present', async () => {
     await createTestFile(
-      path.join(testRootDir, '.qwenignore'),
+      path.join(testRootDir, '.ollamaignore'),
       'build/output.js',
     );
     const validFile = await createTestFile(
@@ -643,9 +643,9 @@ describe('handleAtCommand', () => {
     });
   });
 
-  it('should handle mixed qwen-ignored and valid files', async () => {
+  it('should handle mixed ollama-ignored and valid files', async () => {
     await createTestFile(
-      path.join(testRootDir, '.qwenignore'),
+      path.join(testRootDir, '.ollamaignore'),
       'dist/bundle.js',
     );
     const validFile = await createTestFile(
@@ -678,7 +678,7 @@ describe('handleAtCommand', () => {
       shouldProceed: true,
     });
     expect(mockOnDebugMessage).toHaveBeenCalledWith(
-      `Path ${qwenIgnoredFile} is qwen-ignored and will be skipped.`,
+      `Path ${qwenIgnoredFile} is ollama-ignored and will be skipped.`,
     );
     expect(mockOnDebugMessage).toHaveBeenCalledWith(
       `Ignored 1 files:\nQwen-ignored: ${qwenIgnoredFile}`,

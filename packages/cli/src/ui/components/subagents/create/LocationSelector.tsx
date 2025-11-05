@@ -15,7 +15,7 @@ interface LocationOption {
 
 const locationOptions: LocationOption[] = [
   {
-    label: 'Project Level (.qwen/agents/)',
+    label: 'Project Level (.ollama-code/agents/)',
     value: 'project',
   },
   {
